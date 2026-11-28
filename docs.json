@@ -1,0 +1,10 @@
+{
+  "name": "ab-conversion-test",
+  "description": "Lua library and CLI: two-proportion z-test for an A/B test on conversion rate, with lift and p-value, MIT",
+  "sidebar": [
+    {
+      "title": "Overview",
+      "href": "/"
+    }
+  ]
+}
