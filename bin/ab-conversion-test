@@ -1,0 +1,10 @@
+#!/usr/bin/env lua
+local m = require("ab_conversion_test")
+if #arg < 4 or arg[1] == "-h" or arg[1] == "--help" then
+  io.stderr:write("usage: ab-conversion-test VISITORS_A CONVERSIONS_A VISITORS_B CONVERSIONS_B [ALPHA]\nexample: ab-conversion-test 5000 200 5000 245\nMore: https://www.onegtmlab.dev/glossary/conversion-rate\n")
+  os.exit(2)
+end
+local ok, r = pcall(m.test, tonumber(arg[1]), tonumber(arg[2]), tonumber(arg[3]), tonumber(arg[4]), arg[5] and tonumber(arg[5]) or nil)
+if not ok then io.stderr:write((tostring(r):gsub("^.-:%d+: ", "")) .. "\n"); os.exit(2) end
+print(m.format(r))
+os.exit(r.significant and 0 or 1)
